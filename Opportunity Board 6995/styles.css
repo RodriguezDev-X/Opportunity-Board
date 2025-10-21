@@ -1,0 +1,161 @@
+/* 
+  Choice justification:
+  I used CSS grid for the two-column layout at >= 481px as this grid gives explicit control
+  over the overall page regions and their alignment. Grid makes it easier to
+  maintain consistent gaps and equal-height columns than flex in this layout.
+*/
+
+/*Custom properties*/
+:root{
+  --base-font: 16px;
+  --muted: #6b7280;
+  --primary: #0ea5a4;
+  --accent: #9333ea;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --focus: 3px solid rgba(14,165,164,0.25);
+  font-size: var(--base-font);
+  color-scheme: light;
+}
+
+* {box-sizing: border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding: 1rem;
+}
+
+/*Accessible focus indicator for keyboard users*/
+:focus {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 4px;
+}
+
+/*Helper*/
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px);
+  white-space: nowrap;
+}
+
+/*Header*/
+.site-header h1{
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  display:flex;
+  gap:.5rem;
+  align-items:baseline;
+}
+.site-header small { color: var(--muted); font-size: .875rem; }
+
+/*Filters*/
+.filters { margin-bottom: 1rem; }
+.filters fieldset{
+  border: none;
+  padding: 0;
+  display:flex;
+  gap:.75rem;
+}
+.filters label {
+  background: white;
+  padding: .4rem .6rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: .95rem;
+}
+
+/*Add area*/
+.add-area { margin-bottom: 1rem; }
+.add-row {
+  display:flex;
+  gap:.5rem;
+}
+#opTitle{
+  flex:1;
+  padding:.5rem;
+  border-radius:8px;
+  border:1px solid #ddd;
+  background:var(--card-bg);
+}
+#addBtn{
+  padding:.45rem .8rem;
+  border-radius:8px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+.message { color: #b91c1c; margin-top:.5rem; font-size:.9rem; }
+
+/*Boards and cards: single column stacking*/
+.boards{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/*Board styling*/
+.board {
+  background: transparent;
+}
+.board h2 {
+  margin:0 0 .5rem 0;
+  font-size:1rem;
+}
+.cards {
+  display:flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+/*Individual card*/
+.card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: .75rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:.5rem;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.card .meta { display:flex; flex-direction:column; gap:.25rem; }
+.card h3 { margin:0; font-size:.95rem; }
+.card .category { font-size:.8rem; color:var(--muted); }
+
+/*Action button on card*/
+.card button {
+  padding:.4rem .6rem;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  background: var(--accent);
+  color: white;
+}
+
+/*Saved cards*/
+.card.saved { border-left: 4px solid var(--primary); }
+
+/*Larger screens*/
+@media (min-width: 481px) {
+  .boards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items:start;
+  }
+}
+
+/*Polish*/
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

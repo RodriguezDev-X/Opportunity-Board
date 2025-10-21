@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunity Board 6995</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header" role="banner">
+    <h1>Opportunity Board 6995
+      <small class="saved-count" aria-live="polite" aria-atomic="true">
+        (<span id="savedCount">0</span> saved)
+      </small>
+    </h1>
+  </header>
+
+  <nav class="filters" role="navigation" aria-label="Opportunity filters">
+    <form id="filterForm">
+      <fieldset>
+        <legend class="visually-hidden">Filter opportunities</legend>
+        <label>
+          <input type="radio" name="filter" value="all" checked> All
+        </label>
+        <label>
+          <input type="radio" name="filter" value="Internship"> Internships
+        </label>
+        <label>
+          <input type="radio" name="filter" value="Scholarship"> Scholarships
+        </label>
+      </fieldset>
+    </form>
+  </nav>
+
+  <main id="mainContent" role="main">
+    <section class="add-area" aria-labelledby="availableHeading">
+      <label for="opTitle">Add opportunity</label>
+      <div class="add-row">
+        <input id="opTitle" name="opTitle" type="text" inputmode="text" placeholder="Title (e.g. Frontend Internship)">
+        <button id="addBtn" type="button">Add</button>
+      </div>
+      <div id="addMessage" role="alert" aria-live="assertive" class="message" hidden></div>
+    </section>
+
+    <section id="boards" class="boards">
+      <section id="available" aria-labelledby="availableHeading" class="board">
+        <h2 id="availableHeading">Available</h2>
+        <div class="cards" id="availableList" aria-live="polite"></div>
+      </section>
+
+      <section id="saved" aria-labelledby="savedHeading" class="board">
+        <h2 id="savedHeading">Saved</h2>
+        <div class="cards" id="savedList" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
